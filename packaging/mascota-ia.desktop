@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=MascotaIA
+GenericName=Mascota de escritorio para agentes IA
+GenericName[en]=Desktop pet for AI agents
+GenericName[zh_CN]=AI 智能体桌面宠物
+Comment=Mascota suelta por la pantalla que muestra el estado de Claude, agy y otros agentes
+Comment[en]=Free-roaming desktop pet showing the status of Claude, agy and other agents
+Comment[zh_CN]=在屏幕上自由活动的桌面宠物，显示 Claude、agy 等智能体的状态
+Exec=mascota-ia
+Icon=mascota-ia
+Terminal=false
+Categories=Utility;Amusement;
+Keywords=mascota;pet;agente;agent;MCP;Claude;agy;
+StartupNotify=false

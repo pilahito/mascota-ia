@@ -1,0 +1,20 @@
+[package]
+name = "mascota-ia"
+version = "0.11.0"
+edition = "2021"
+description = "Mascota de escritorio en Rust para Linux que muestra el estado de agentes IA por MCP (Claude, agy/Antigravity y otros)"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+eframe = { version = "=0.29.1", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:image"]
+
+[[bin]]
+name = "mascota-ia"
+path = "src/main.rs"

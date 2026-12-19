@@ -1,0 +1,36 @@
+# Maintainer: David (pilahito) <https://github.com/pilahito>
+pkgname=mascota-ia
+pkgver=0.11.0
+pkgrel=1
+pkgdesc="Mascota de escritorio en Rust que muestra el estado de agentes IA (Claude, agy) por MCP"
+arch=('x86_64')
+url="https://github.com/pilahito/mcpet"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'libgl' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'curl' 'libnotify' 'xdg-utils')
+optdepends=('yad: menú de bandeja del sistema'
+            'playerctl: detectar música sonando'
+            'unzip: aplicar actualizaciones desde la app')
+makedepends=('cargo' 'rust')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/pilahito/mcpet/archive/refs/tags/v$pkgver-mascotaia.tar.gz")
+# Sustituir SKIP por el sha256 real al publicar en AUR (makepkg -g).
+sha256sums=('SKIP')
+
+build() {
+  cd "mcpet-$pkgver-mascotaia/rust"
+  cargo build --release --locked
+}
+
+check() {
+  cd "mcpet-$pkgver-mascotaia/rust"
+  cargo test --release --locked
+}
+
+package() {
+  cd "mcpet-$pkgver-mascotaia/rust"
+  install -Dm755 target/release/mascota-ia "$pkgdir/usr/bin/mascota-ia"
+  install -Dm644 packaging/mascota-ia.desktop "$pkgdir/usr/share/applications/mascota-ia.desktop"
+  install -Dm644 packaging/mascota-ia.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/mascota-ia.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 INSTALAR.md "$pkgdir/usr/share/doc/$pkgname/INSTALAR.md"
+}
